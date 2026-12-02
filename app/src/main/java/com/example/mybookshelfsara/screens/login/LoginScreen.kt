@@ -103,8 +103,8 @@ fun Body(goToLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
         .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        UserName(userName) { loginViewModel.onLoginChange(it, password) }
-        Password(password) { loginViewModel.onLoginChange(userName, it) }
+        UserName(userName) { loginViewModel.onLoginChange(userName=it, password = password) }
+        Password(password) { loginViewModel.onLoginChange(userName = userName, password = it) }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             RegisterButton()
             LoginButton(userName, goToLogin)
