@@ -1,18 +1,13 @@
-package com.example.mybookshelfsara.screens
+package com.example.mybookshelfsara.screens.login
 
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -34,13 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.example.mybookshelfsara.R
 import com.example.mybookshelfsara.ui.theme.AzulPetroleo
 import com.example.mybookshelfsara.ui.theme.RosaPastel
-import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun UserName(userName: String, onNameChange: (String) -> Unit) {
+fun UserName(userName:String, updateUserName: (String) -> Unit) {
     TextField(
         value = userName,
-        onValueChange = { onNameChange(it) },
+        onValueChange = { updateUserName(it) },
         placeholder = {
             Text(
                 text = "Username",
@@ -55,12 +49,12 @@ fun UserName(userName: String, onNameChange: (String) -> Unit) {
 }
 
 @Composable
-fun Password() {
+fun Password(password: String, updatePassword: (String) -> Unit) {
     var password by rememberSaveable { mutableStateOf("") }
     var passVisibility by rememberSaveable { mutableStateOf(false) }
     TextField(
         value = password,
-        onValueChange = { password = it },
+        onValueChange = { updatePassword(it)},
         placeholder = {
             Text(
                 text = "Password",
@@ -105,9 +99,9 @@ fun RegisterButton() {
 }
 
 @Composable
-fun LoginButton(userName: String, goToLogin: (String) -> Unit) {
+fun LoginButton(userName: String, goToHome: (String) -> Unit) {
     Button(
-        onClick = {goToLogin(userName)},
+        onClick = {goToHome(userName)},
         modifier = Modifier.width(100.dp),
         colors = ButtonDefaults.buttonColors
             (containerColor = AzulPetroleo,

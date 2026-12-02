@@ -1,4 +1,4 @@
-package com.example.mybookshelfsara.screens
+package com.example.mybookshelfsara.screens.home
 
 
 import androidx.compose.foundation.BorderStroke
@@ -19,14 +19,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
 import com.example.mybookshelfsara.ui.theme.AzulPetroleo
-import com.example.mybookshelfsara.ui.theme.RosaPastel
 import com.example.mybookshelfsara.ui.theme.Sage
 import com.example.mybookshelfsara.ui.theme.VerdeBosque
 

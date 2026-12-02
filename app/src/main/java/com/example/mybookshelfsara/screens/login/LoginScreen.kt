@@ -1,10 +1,7 @@
-package com.example.mybookshelfsara.screens
+package com.example.mybookshelfsara.screens.login
 
-import com.example.mybookshelfsara.screens.UserName
 import androidx.compose.material3.Icon
-import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,16 +16,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.modifier.modifierLocalOf
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.mybookshelfsara.R
@@ -64,7 +59,7 @@ fun Logo(modifier: Modifier
 
 
 @Composable
-fun LoginScreen(goToLogin: (String) -> Unit) {
+fun LoginScreen(loginViewModel: LoginViewModel, goToLogin: (String) -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         Scaffold {innerPadding ->
             Column(modifier = Modifier
@@ -87,7 +82,7 @@ fun LoginScreen(goToLogin: (String) -> Unit) {
                     .weight(1f),
                     contentAlignment = Alignment.TopCenter
                 ) {
-                    Body(goToLogin)
+                    Body(goToLogin, loginViewModel)
                     Footer(Modifier.align(Alignment.BottomCenter))
                 }
             }
@@ -100,14 +95,16 @@ fun LoginScreen(goToLogin: (String) -> Unit) {
 
 
 @Composable
-fun Body(goToLogin: (String) -> Unit) {
-    var userName by rememberSaveable { mutableStateOf("") }
+fun Body(goToLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
+    val userName by loginViewModel.userName.observeAsState("")
+    val password by loginViewModel.password.observeAsState("")
+  //  var userName by rememberSaveable { mutableStateOf("") }
     Column(modifier = Modifier
         .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        UserName(userName) { userName = it }
-        Password()
+        UserName(userName) { loginViewModel.onLoginChange(it, password) }
+        Password(password) { loginViewModel.onLoginChange(userName, it) }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             RegisterButton()
             LoginButton(userName, goToLogin)

@@ -11,5 +11,5 @@ import kotlinx.serialization.Serializable
         data object Login: Routes()
 
         @Serializable
-        data class Home(val name: String): Routes()
+        data class Home(val name: String, val userName: String): Routes()
     }
